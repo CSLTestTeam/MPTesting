@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="06291ba0-c5a4-4410-9817-109e4b757036" name="PaulDonegan@LAPTOP-4ZYST93 2026-04-21 12:46:45" runUser="AzureAD\PaulDonegan" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-04-21T12:46:45.2648377+01:00" queuing="2026-04-21T12:46:45.2648383+01:00" start="2026-04-21T12:45:18.8153276+01:00" finish="2026-04-21T12:48:04.0047649+01:00" />
+  <TestSettings name="default" id="c9011ee7-2be4-4c59-93bd-5d6480faedee">
+    <Deployment runDeploymentRoot="PaulDonegan_LAPTOP-4ZYST93_2026-04-21_12_46_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a9143efa-c222-4787-8cb9-b729b0a01072" testId="f2e989fa-0019-56de-1adb-1d268cdb2fc9" testName="SuccessfulSubmitWithAllFieldsFilledWithISA" computerName="LAPTOP-4ZYST93" duration="00:00:38.1752580" startTime="2026-04-21T12:47:25.3768324+01:00" endTime="2026-04-21T12:48:03.5636849+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9143efa-c222-4787-8cb9-b729b0a01072" />
+    <UnitTestResult executionId="6df76635-f40c-4eba-8e0e-e94b9a8fc24c" testId="dabe9a74-30b4-e699-138b-694ac52b9748" testName="SuccessfulSubmitWithAllFieldsFilledNonISA" computerName="LAPTOP-4ZYST93" duration="00:00:40.2797976" startTime="2026-04-21T12:46:45.0841155+01:00" endTime="2026-04-21T12:47:25.3693172+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6df76635-f40c-4eba-8e0e-e94b9a8fc24c" />
+    <UnitTestResult executionId="fa3501c5-a2f6-4f96-9cba-28ce4caee657" testId="9144b391-4f25-4d6b-4ce9-81013560dc33" testName="NewEntityGreenJourney" computerName="LAPTOP-4ZYST93" duration="00:00:49.7799593" startTime="2026-04-21T12:45:20.8859612+01:00" endTime="2026-04-21T12:46:45.0086016+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa3501c5-a2f6-4f96-9cba-28ce4caee657" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NewEntityGreenJourney" storage="c:\users\pauldonegan\multrees\web.clientonboarding\playwrighttests\bin\debug\net10.0\playwrighttests.dll" id="9144b391-4f25-4d6b-4ce9-81013560dc33">
+      <Execution id="fa3501c5-a2f6-4f96-9cba-28ce4caee657" />
+      <TestMethod codeBase="C:\Users\PaulDonegan\Multrees\Web.ClientOnboarding\PlaywrightTests\bin\Debug\net10.0\PlaywrightTests.dll" adapterTypeName="executor://mstestadapter/v4" className="PlaywrightTests.CSL_EntityJourney" name="NewEntityGreenJourney" />
+    </UnitTest>
+    <UnitTest name="SuccessfulSubmitWithAllFieldsFilledNonISA" storage="c:\users\pauldonegan\multrees\web.clientonboarding\playwrighttests\bin\debug\net10.0\playwrighttests.dll" id="dabe9a74-30b4-e699-138b-694ac52b9748">
+      <Execution id="6df76635-f40c-4eba-8e0e-e94b9a8fc24c" />
+      <TestMethod codeBase="C:\Users\PaulDonegan\Multrees\Web.ClientOnboarding\PlaywrightTests\bin\Debug\net10.0\PlaywrightTests.dll" adapterTypeName="executor://mstestadapter/v4" className="PlaywrightTests.CSL_Performance_Test_Individual_Client_Journey" name="SuccessfulSubmitWithAllFieldsFilledNonISA" />
+    </UnitTest>
+    <UnitTest name="SuccessfulSubmitWithAllFieldsFilledWithISA" storage="c:\users\pauldonegan\multrees\web.clientonboarding\playwrighttests\bin\debug\net10.0\playwrighttests.dll" id="f2e989fa-0019-56de-1adb-1d268cdb2fc9">
+      <Execution id="a9143efa-c222-4787-8cb9-b729b0a01072" />
+      <TestMethod codeBase="C:\Users\PaulDonegan\Multrees\Web.ClientOnboarding\PlaywrightTests\bin\Debug\net10.0\PlaywrightTests.dll" adapterTypeName="executor://mstestadapter/v4" className="PlaywrightTests.CSL_Performance_Test_Individual_Client_Journey" name="SuccessfulSubmitWithAllFieldsFilledWithISA" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f2e989fa-0019-56de-1adb-1d268cdb2fc9" executionId="a9143efa-c222-4787-8cb9-b729b0a01072" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dabe9a74-30b4-e699-138b-694ac52b9748" executionId="6df76635-f40c-4eba-8e0e-e94b9a8fc24c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9144b391-4f25-4d6b-4ce9-81013560dc33" executionId="fa3501c5-a2f6-4f96-9cba-28ce4caee657" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

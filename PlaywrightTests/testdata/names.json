@@ -1,0 +1,26 @@
+{
+  "firstNames": [
+    "Michaela", "Jessica", "Sarah", "Emma", "Olivia", "Sophia", "Ava", "Isabella", "Mia", "Charlotte",
+    "Amelia", "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Mila", "Ella", "Avery", "Sofia",
+    "Camila", "Aria", "Scarlett", "Victoria", "Madison", "Luna", "Grace", "Chloe", "Penelope", "Layla",
+    "Riley", "Zoey", "Nora", "Lily", "Eleanor", "Hannah", "Lillian", "Addison", "Aubrey", "Ellie",
+    "Stella", "Natalie", "Zoe", "Leah", "Hazel", "Violet", "Aurora", "Savannah", "Audrey", "Brooklyn",
+    "Bella", "Claire", "Skylar", "Lucy", "Paisley", "Everly", "Anna", "Caroline", "Nova", "Genesis",
+    "Emilia", "Kennedy", "Samantha", "Maya", "Willow", "Kiara", "Naomi", "Aaliyah", "Allison", "Gianna",
+    "Alexis", "Kayla", "Alice", "Jade", "Brynn", "Cheyenne", "Katherine", "Dianna", "Maria", "Megan",
+    "Madelyn", "Mackenzie", "Morgan", "Destiny", "Julia", "Kelsey", "Josie", "Joyce", "Juliette", "Kimberly",
+    "Juliana", "Kathryn", "Kaylee", "Kehlani", "Kelly", "Kendall", "Kenya", "Kenzie", "Kerri", "Kerry"
+  ],
+  "lastNames": [
+    "Jordan", "Smith", "Johnson", "Brown", "Davis", "Miller", "Wilson", "Moore", "Taylor", "Anderson",
+    "Thomas", "Jackson", "White", "Harris", "Martin", "Thompson", "Garcia", "Martinez", "Robinson", "Clark",
+    "Rodriguez", "Lewis", "Lee", "Walker", "Hall", "Allen", "Young", "Hernandez", "King", "Wright",
+    "Lopez", "Hill", "Scott", "Green", "Adams", "Nelson", "Carter", "Roberts", "Guzman", "Phillips",
+    "Evans", "Turner", "Diaz", "Parker", "Edwards", "Collins", "Reeves", "Morris", "Murphy", "Rogers",
+    "Morgan", "Peterson", "Cooper", "Reed", "Bell", "Gomez", "Mason", "Russell", "Gibson", "Hudson",
+    "Gardner", "Stephens", "Payne", "Pierce", "Berry", "Matthews", "Arnold", "Wagner", "Willis", "Ray",
+    "Watkins", "Olson", "Carroll", "Duncan", "Snyder", "Hart", "Cunningham", "Knight", "Ferguson", "Stone",
+    "Hawkins", "Dunn", "Perkins", "Hudson", "Spencer", "Gardner", "Stephens", "Payne", "Pierce", "Berry",
+    "Mckinney", "Delgado", "Bush", "Maldonado", "Crosby", "Vargas", "Bonilla", "Trujillo", "Campos", "Cortez"
+  ]
+}
