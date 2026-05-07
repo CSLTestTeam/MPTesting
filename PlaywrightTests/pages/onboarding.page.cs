@@ -26,4 +26,15 @@ public class OnboardingPage(IPage page)
         await AddClientButton.ClickAsync();
         await EntityButton.ClickAsync();
     }
+
+    public ILocator ClientSearchInput => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByPlaceholder("Search");
+
+    public async Task SearchForExistingClientAsync(string clientName)
+    {
+        await ClientSearchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await ClientSearchInput.FillAsync(clientName);
+        await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = clientName }).ClickAsync();
+        await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+    }
 }

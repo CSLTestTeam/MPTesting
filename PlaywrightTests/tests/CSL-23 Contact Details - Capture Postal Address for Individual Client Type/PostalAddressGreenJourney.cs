@@ -44,8 +44,8 @@ public class CSL23_PostalAddressGreenJourney : BaseTest
         await Expect(_contactDetailsPage.PostalAddressCounty).ToHaveValueAsync("Greater London");
         await _contactDetailsPage.EnterPostalAddressPostcode("SW1A 1AA");
         await Expect(_contactDetailsPage.PostalAddressPostcode).ToHaveValueAsync("SW1A 1AA");
-        await _contactDetailsPage.SelectPostalAddressCountry("United Kingdom (GB)");
-        await Expect(_contactDetailsPage.PostalAddressCountry).ToContainTextAsync("United Kingdom (GB)");
+        await _contactDetailsPage.SelectPostalAddressCountry("United Kingdom");
+        await Expect(_contactDetailsPage.PostalAddressCountry).ToContainTextAsync("United Kingdom");
         await _contactDetailsPage.ClickPostalSameAsResidentialCheckbox();
         await Expect(_contactDetailsPage.PostalSameAsResidentialCheckbox).Not.ToBeCheckedAsync();
         await _contactDetailsPage.SelectResidentialAddressType("Accountant");
@@ -62,8 +62,8 @@ public class CSL23_PostalAddressGreenJourney : BaseTest
         await Expect(_contactDetailsPage.ResidentialAddressCounty).ToHaveValueAsync("Greater London");
         await _contactDetailsPage.EnterResidentialAddressPostcode("SW1A 1AA");
         await Expect(_contactDetailsPage.ResidentialAddressPostcode).ToHaveValueAsync("SW1A 1AA");
-        await _contactDetailsPage.SelectResidentialAddressCountry("United Kingdom (GB)");
-        await Expect(_contactDetailsPage.ResidentialAddressCountry).ToContainTextAsync("United Kingdom (GB)");
+        await _contactDetailsPage.SelectResidentialAddressCountry("United Kingdom");
+        await Expect(_contactDetailsPage.ResidentialAddressCountry).ToContainTextAsync("United Kingdom");
         await _contactDetailsPage.EnterEmail("michael.jordan@example.com");
         await Expect(_contactDetailsPage.Email).ToHaveValueAsync("michael.jordan@example.com");
         await _contactDetailsPage.SelectPhoneType("Mobile");

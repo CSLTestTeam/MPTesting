@@ -29,7 +29,7 @@ public class CSL66_CashAccountCurrencies : BaseTest
         await _clientDetailsPage!.FillClientDetailsGeneric();
         await _accountDetailsPage!.GotoAccountDetailsTab();
         await _accountDetailsPage.ClickAddInvestmentAccountButtonAsync();
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "GBP " })).ToBeVisibleAsync(); 
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "GBP " })).ToBeVisibleAsync(); 
     }
 
     [TestMethod]
@@ -42,7 +42,7 @@ public class CSL66_CashAccountCurrencies : BaseTest
         await _accountDetailsPage!.GotoAccountDetailsTab();
         await _accountDetailsPage.ClickAddInvestmentAccountButtonAsync();
         await _accountDetailsPage.Currencies.ClickAsync();
-        await Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = "US Dollar" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = "USD" }).ClickAsync();
         await Page.Keyboard.PressAsync("Tab");
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "GBP USD  " })).ToBeVisibleAsync();
     }

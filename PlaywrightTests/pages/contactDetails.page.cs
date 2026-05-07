@@ -229,7 +229,7 @@ public class ContactDetailsPage
         await EnterPostalAddressCityTown("London");
         await EnterPostalAddressCounty("Greater London");
         await EnterPostalAddressPostcode("SW1A 1AA");
-        await SelectPostalAddressCountry("United Kingdom (GB)");
+        await SelectPostalAddressCountry("United Kingdom");
         await EnterEmail("michael.jordan@example.com");
         await SelectPhoneType("Mobile");
         await EnterInternationalCode("+44");
@@ -248,6 +248,7 @@ public class ContactDetailsPage
         await SelectPostalAddressCountry("United Kingdom");
         await ClickPostalSameAsResidentialCheckbox();
         await EnterEmail("michael.jordan@example.com");
+        await _page.WaitForTimeoutAsync(500); // Wait for residential address fields to potentially auto-populate
         await SelectPhoneType("Home");
         await EnterInternationalCode("+44");
         await EnterAreaCode("20");

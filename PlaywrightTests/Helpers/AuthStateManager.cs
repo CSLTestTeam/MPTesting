@@ -28,8 +28,8 @@ public static class AuthStateManager
 
         var login = new loginPage(page);
         await login.LoginToMultrees(
-            Env.GetString("DASubmitter"),
-            Env.GetString("DAS_PASSWORD"));
+            Env.GetString("DualBoth"),
+            Env.GetString("DABoth_PASSWORD"));
 
         // Persist cookies + localStorage so every test can reuse this session
         await context.StorageStateAsync(new() { Path = StorageStatePath });

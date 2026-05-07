@@ -14,6 +14,7 @@ public class CSL_EntityJourney : BaseTest
     private ContactDetailsPage? _contactDetailsPage;
     private AccountDetailsPage? _accountDetailsPage;
     private ReviewAndSubmitPage? _reviewAndSubmitPage;
+    private RegulatoryClassificationPage? _regulatoryClassificationPage;
 
 
     [TestInitialize]
@@ -26,6 +27,7 @@ public class CSL_EntityJourney : BaseTest
         _contactDetailsPage = new ContactDetailsPage(Page);
         _accountDetailsPage = new AccountDetailsPage(Page);
         _reviewAndSubmitPage = new ReviewAndSubmitPage(Page);
+        _regulatoryClassificationPage = new RegulatoryClassificationPage(Page);
     }
 
     [TestMethod]
@@ -40,6 +42,7 @@ public class CSL_EntityJourney : BaseTest
         await _clientDetailsPage!.Next.ClickAsync();
         await _contactDetailsPage!.FillContactDetailsWithResidentialAddressGenericEntityPT();
         await _contactDetailsPage!.Next.ClickAsync();
+        await Page.WaitForTimeoutAsync(500);
         await _entityDetailsPage!.AddNewEntityTaxResidencyDetails
         (
             "United Kingdom",
@@ -59,7 +62,16 @@ public class CSL_EntityJourney : BaseTest
             "EUR",
             "Local Currency",
             "Local Currency"
-        ); 
+        );
+        await _regulatoryClassificationPage!.RegulatoryClassificationTab.ClickAsync();
+        await _regulatoryClassificationPage!.AddRegulatoryClassificationNoFATCA
+        (
+            "Passive Non-Financial Entity (NFE)",
+            "No",
+            "No",
+            "No",
+            "No"
+        );
         await _reviewAndSubmitPage!.ReviewAndSubmitLink.ClickAsync();
         await _reviewAndSubmitPage!.SaveAsDraft();
         await Page.WaitForTimeoutAsync(2000);

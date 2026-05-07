@@ -5,6 +5,7 @@ namespace PlaywrightTests.Helpers;
 public static class TestDataGenerator
 {
     private static readonly Random _random = new Random();
+    private static readonly HashSet<string> _generatedIdentifiers = new HashSet<string>();
     private static dynamic _names;
     private static dynamic _relationshipManagers;
 
@@ -62,4 +63,26 @@ public static class TestDataGenerator
         return relationshipManagers[_random.Next(relationshipManagers.Count)];
     }
 
+    public static string GetRandomIdentifier()
+    {
+        const int minValue = 10000;
+        const int maxExclusiveValue = 100000;
+
+        lock (_generatedIdentifiers)
+        {
+            if (_generatedIdentifiers.Count >= maxExclusiveValue - minValue)
+            {
+                throw new InvalidOperationException("No unique 5 digit identifiers remain.");
+            }
+
+            string identifier;
+            do
+            {
+                identifier = _random.Next(minValue, maxExclusiveValue).ToString();
+            }
+            while (!_generatedIdentifiers.Add(identifier));
+
+            return identifier;
+        }
+    }    
 }

@@ -61,7 +61,7 @@ public class CSL124_CapturingHighRiskAndPEPRedJourney : BaseTest
         await _contactDetailsPage!.FillContactDetailsGeneric();
         await _reviewAndSubmitPage!.ReviewAndSubmitLink.ClickAsync();
         await _reviewAndSubmitPage!.SubmitButton.ClickAsync();
-        await Expect(Page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByText("We couldn't submit the proposal because some information is missing or incorrect. Please check the highlighted sections.")).ToBeVisibleAsync();
+        await Expect(Page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByText("We couldn't submit the client")).ToBeVisibleAsync();
     }
 
     [TestMethod]

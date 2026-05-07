@@ -30,7 +30,7 @@ public class AccountDetailsPage
     public ILocator ModalConfirmButton => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Delete" }).Nth(1);
     public ILocator IsCommissionApplicableCheckBox => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Checkbox, new() { Name = "Is Client Commission Band" });
     public ILocator CommissionBandSelector => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button[name=\"_investmentAccountFormModel.ClientCommissionBandCode\"]");
-
+    public ILocator CustodyGroupSelector => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button[name=\"_investmentAccountFormModel.CustodyGroupId\"]");
     //Methods
 
     public async Task GotoAccountDetailsTab()
@@ -98,6 +98,7 @@ public class AccountDetailsPage
         await Currencies.ClickAsync();
         await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = currencies }).ClickAsync();
+        await _page.Keyboard.PressAsync("Enter");
     }
 
     public async Task SelectCorporateActionsRepatriationAsync(string corporateActionsRepatriation)
@@ -112,6 +113,13 @@ public class AccountDetailsPage
         await IncomeRepatriation.ClickAsync();
         await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = incomeRepatriation }).ClickAsync();
+    }
+
+    public async Task SelectCustodyGroup(string custodyGroup)
+    {
+        await CustodyGroupSelector.ClickAsync();
+        await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = custodyGroup, Exact = true }).ClickAsync();
     }
 
     public async Task InputAccountNameAsync(string accountName)
@@ -135,10 +143,12 @@ public class AccountDetailsPage
         await GotoAccountDetailsTab();
         await ClickAddInvestmentAccountButtonAsync();
         await SelectAccountTypeAsync(accountType);
+        await _page.WaitForTimeoutAsync(1000);
         await InputAccountNameAsync(accountName);
         await SelectManagementTypeAsync(managementType);
         await SelectTaxPackRequiredAsync(taxPackRequired);
         await SelectCashAccountTypeAsync(cashAccountType);
+        await _page.Keyboard.PressAsync("Enter");
         await SelectCurrenciesAsync(currencies);
         await SelectCorporateActionsRepatriationAsync(corporateActionsRepatriation);
         await SelectIncomeRepatriationAsync(incomeRepatriation);
@@ -191,5 +201,33 @@ public class AccountDetailsPage
         await CommissionBandSelector.ClickAsync();
         await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new() { Name = commissionBand }).ClickAsync();
+    }
+
+    public async Task AddPostInvestmentAccountAsync
+    (
+        string accountType,
+        string accountName, 
+        string managementType,
+        string custodyGroup, 
+        string taxPackRequired, 
+        string cashAccountType, 
+        string currencies, 
+        string corporateActionsRepatriation, 
+        string incomeRepatriation
+    
+    )
+    {
+        await SelectAccountTypeAsync(accountType);
+        await _page.WaitForTimeoutAsync(1000);
+        await InputAccountNameAsync(accountName);
+        await SelectManagementTypeAsync(managementType);
+        await SelectCustodyGroup(custodyGroup);
+        await SelectTaxPackRequiredAsync(taxPackRequired);
+        await SelectCashAccountTypeAsync(cashAccountType);
+        await SelectCurrenciesAsync(currencies);
+        await _page.Keyboard.PressAsync("Enter");
+        await SelectCorporateActionsRepatriationAsync(corporateActionsRepatriation);
+        await SelectIncomeRepatriationAsync(incomeRepatriation);
+        await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Add investment account" }).ClickAsync();
     }
 }

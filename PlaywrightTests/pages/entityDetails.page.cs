@@ -145,7 +145,7 @@ public class EntityDetailsPage
         string taxYearEndMonth
     )
     {
-        await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Tax residency" }).ClickAsync();
+        await _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = " Tax residency" }).ClickAsync();
         await SelectCountryOfResidency(country);
         await SelectResidencyDate(date);
         await SelectDomicile(domicileCountry);

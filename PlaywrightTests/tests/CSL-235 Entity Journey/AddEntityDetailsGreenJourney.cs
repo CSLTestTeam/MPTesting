@@ -30,8 +30,8 @@ public class CSL235_EntityDetailsGreenJourney : BaseTest
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await _onboardingPage!.AddClientButton.ClickAsync();
         await _onboardingPage.EntityButton.ClickAsync();
-        await _entityDetailsPage!.SelectClientType("Restricted");
-        await Expect(_entityDetailsPage.ClientTypeSelector).ToContainTextAsync("Restricted");
+        await _entityDetailsPage!.SelectClientType("Company");
+        await Expect(_entityDetailsPage.ClientTypeSelector).ToContainTextAsync("Company");
         await _entityDetailsPage.SelectLegalStructure("Company");
         await Expect(_entityDetailsPage.LegalStructureSelector).ToContainTextAsync("Company");
         await _entityDetailsPage.InputEntityName("Test Entity Name");

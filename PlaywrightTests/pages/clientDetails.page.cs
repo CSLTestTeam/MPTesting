@@ -18,7 +18,7 @@ public class ClientDetailsPage
 
     //Selectors
     public ILocator IndividualType => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Select individual type" });
-    public ILocator Title => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("select[name='formModel.TitleCode']");
+    public ILocator Title => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Title" });
     public ILocator FirstName => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("input[name='formModel.FirstName']");
     public ILocator LastName => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("input[name='formModel.LastName']");
     public ILocator ContactDetailsTab => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button:has-text('Contact Details')");
@@ -36,7 +36,7 @@ public class ClientDetailsPage
     public ILocator BaseCurrency => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button[name='formModel.BaseCurrencyCode']");
     public ILocator AccountingMethodology => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button[name='formModel.AccountingMethodologyCode']");
     public ILocator AddClientIdentifierButton => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("span.btn-label:has-text('Add Client Identifier')");
-    public ILocator ClientIdentifierType => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByTestId("modal-content").GetByRole(AriaRole.Textbox, new() { Name = "Type" });
+    public ILocator ClientIdentifierType => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("button[name=\"_formModel.TypeCode\"]");
     public ILocator ClientIdentifierValue => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.Locator("input[name='_formModel.Value']");
     public ILocator CreateClientIdentifierButton => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Add client identifier", Exact = true }).Nth(1);
     public ILocator UpdateClientIdentifierButton => _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Button, new() { Name = "Update client identifier", Exact = true });
@@ -91,8 +91,10 @@ public class ClientDetailsPage
     public async Task SelectTitle(string TitleType)
     {
         await Title.ScrollIntoViewIfNeededAsync();
-        await Title.SelectOptionAsync(TitleType);
-
+        await Title.ClickAsync();
+        var titlebox = _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox);
+        ILocator ChosenTitle = titlebox.GetByRole(AriaRole.Option, new() { Name = TitleType, Exact = true });
+        await ChosenTitle.ClickAsync();
     }
 
     public async Task SelectSuffix(string SuffixType)
@@ -137,6 +139,7 @@ public class ClientDetailsPage
     public async Task SelectPoliticallyExposed(string Exposure)
     {
         await PolitcallyExposed.ClickAsync();
+        await _page.WaitForTimeoutAsync(500); // Wait for the options to load
         var politicallbox = _page.Locator("iframe[title=\"IFRAME_ONBOARDING\"]").ContentFrame.GetByRole(AriaRole.Listbox);
         ILocator ChosenExposure = politicallbox.GetByRole(AriaRole.Option, new() { Name = Exposure, Exact = true });
         await ChosenExposure.ClickAsync();

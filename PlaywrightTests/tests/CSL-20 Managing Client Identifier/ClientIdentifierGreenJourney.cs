@@ -24,6 +24,7 @@ public class CSL20_ClientIdentifierGreenJourney : BaseTest
         await _clientDetailsPage!.GoToWebsite();
         await _onboardingPage!.SelectIndividualClient();
         await _clientDetailsPage!.AddClientIdentifierButton.ClickAsync();
+        await Page.WaitForTimeoutAsync(500); // Wait for the client identifier form to appear
         await _clientDetailsPage!.SelectClientIdentifierType("TIN");
         await _clientDetailsPage!.EnterClientIdentifierValue("123-45-6789");
         await _clientDetailsPage!.CreateClientIdentifierButton.ClickAsync();

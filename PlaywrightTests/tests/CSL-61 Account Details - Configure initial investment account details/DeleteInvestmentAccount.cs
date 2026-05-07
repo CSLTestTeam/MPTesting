@@ -34,7 +34,7 @@ public class CSL61_DeleteCreatedInvesmentAccount : BaseTest
             "Discretionary",
             "Yes",
             "Capital Only",
-            "British Pound",
+            "GBP",
             "Local Currency",
             "Local Currency"
         );
